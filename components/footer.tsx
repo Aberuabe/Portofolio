@@ -1,31 +1,70 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Heart } from "lucide-react"
+import { Heart, Github, Linkedin, MessageSquare } from "lucide-react"
+import { useTranslation } from "@/hooks/use-translation"
 
 export function Footer() {
+  const { t } = useTranslation()
   const currentYear = new Date().getFullYear()
 
-  return (
-    <footer className="py-8 px-4 sm:px-6 lg:px-8 border-t border-border">
-      <div className="container mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col md:flex-row items-center justify-between gap-4"
-        >
-          <p className="text-sm text-muted-foreground text-center md:text-left">
-            © {currentYear} - Développé par <span className="text-foreground font-semibold">Abel Dotonou</span>
-          </p>
+  const socialLinks = [
+    { name: "GitHub", url: "https://github.com/Aberuabe", icon: Github },
+    { name: "LinkedIn", url: "https://linkedin.com", icon: Linkedin },
+    { name: "WhatsApp", url: "https://wa.me/22967750083", icon: MessageSquare },
+  ]
 
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span>Fait avec</span>
-            <Heart className="h-4 w-4 text-red-500 fill-red-500 animate-pulse" />
-            <span>et React</span>
+  return (
+    <footer className="py-12 px-4 sm:px-6 lg:px-8 border-t border-border bg-background/50 backdrop-blur-md">
+      <div className="container mx-auto">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="space-y-4 text-center md:text-left">
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              className="text-xl font-bold"
+            >
+              Abel<span className="text-primary">.</span>
+            </motion.div>
+            <p className="text-sm text-muted-foreground max-w-xs">
+              {t.footer.desc}
+            </p>
           </div>
-        </motion.div>
+
+          <div className="flex flex-col items-center md:items-end gap-4">
+            <div className="flex gap-4">
+              {socialLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-full border border-border hover:border-primary hover:text-primary transition-all"
+                  aria-label={link.name}
+                >
+                  <link.icon className="h-5 w-5" />
+                </a>
+              ))}
+            </div>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="flex flex-col items-center md:items-end gap-2"
+            >
+              <p className="text-xs text-muted-foreground">
+                © {currentYear} — {t.footer.rights}
+              </p>
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <span>{t.footer.made_with}</span>
+                <Heart className="h-3 w-3 text-red-500 fill-red-500 animate-pulse" />
+                <span>{t.footer.by}</span>
+              </div>
+            </motion.div>
+          </div>
+        </div>
       </div>
     </footer>
   )
