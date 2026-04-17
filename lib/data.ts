@@ -100,7 +100,7 @@ export const projects: Project[] = [
       fr: "Application de gestion de tâches avec drag & drop et collaboration en temps réel.",
       en: "Task management application with drag & drop and real-time collaboration.",
     },
-    image: "/TaskHarmony.webp",
+    image: "/TaskHarmony.png",
     github: "https://gitlab.com/aberuabe-group/taskharmony",
     tags: ["Django", "Bootstrap", "Tailwind", "SQlite"],
     caseStudy: {
