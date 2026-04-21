@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Heart, Github, Linkedin, MessageSquare } from "lucide-react"
+import { Heart, Linkedin, MessageSquare } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
 
 export function Footer() {
@@ -9,7 +9,6 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   const socialLinks = [
-    { name: "GitHub", url: "https://github.com/Aberuabe", icon: Github },
     { name: "LinkedIn", url: "https://linkedin.com", icon: Linkedin },
     { name: "WhatsApp", url: "https://wa.me/22967750083", icon: MessageSquare },
   ]

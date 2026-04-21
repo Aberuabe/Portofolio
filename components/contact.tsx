@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { Github, Linkedin, Mail, MessageSquare, Send, MapPin, Phone } from "lucide-react"
+import { Linkedin, Mail, MessageSquare, Send, MapPin, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -10,12 +10,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { useTranslation } from "@/hooks/use-translation"
 
 const socialLinks = [
-  {
-    name: "GitHub",
-    icon: Github,
-    url: "https://github.com/Aberuabe",
-    color: "hover:text-primary hover:bg-primary/5",
-  },
   {
     name: "LinkedIn",
     icon: Linkedin,
