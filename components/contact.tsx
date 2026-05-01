@@ -85,8 +85,8 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">Téléphone / WhatsApp</p>
-                  <a href="https://wa.me/22967750083" className="text-lg font-semibold hover:text-blue-500 transition-colors">
-                    +229 67 75 00 83
+                  <a href="https://wa.me/2290167750083" className="text-lg font-semibold hover:text-blue-500 transition-colors">
+                    +229 01 67 75 00 83
                   </a>
                 </div>
               </div>

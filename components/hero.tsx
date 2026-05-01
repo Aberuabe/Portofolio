@@ -1,12 +1,13 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { ArrowDown, Code, Rocket, Sparkles } from "lucide-react"
+import { ArrowDown, Code, FileUser, Sparkles } from "lucide-react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { useTranslation } from "@/hooks/use-translation"
 
 export function Hero() {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
 
   const scrollToProjects = () => {
     const element = document.getElementById("projects")
@@ -109,6 +110,13 @@ export function Hero() {
                 }}
               >
                 {t.hero.cta_secondary}
+              </Button>
+
+              <Button asChild size="lg" variant="secondary" className="h-12 px-8 rounded-full text-base font-semibold border border-primary/20">
+                <Link href="/cv" className="flex items-center gap-2">
+                  <FileUser className="h-4 w-4" />
+                  {locale === "fr" ? "Voir mon CV" : "View my CV"}
+                </Link>
               </Button>
             </motion.div>
           </motion.div>

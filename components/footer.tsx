@@ -1,7 +1,8 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Heart, Linkedin, MessageSquare } from "lucide-react"
+import { Heart, Linkedin, MessageSquare, FileUser } from "lucide-react"
+import Link from "next/link"
 import { useTranslation } from "@/hooks/use-translation"
 
 export function Footer() {
@@ -9,8 +10,9 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   const socialLinks = [
-    { name: "LinkedIn", url: "https://linkedin.com", icon: Linkedin },
-    { name: "WhatsApp", url: "https://wa.me/22967750083", icon: MessageSquare },
+    { name: "LinkedIn", url: "https://linkedin.com", icon: Linkedin, type: "external" },
+    { name: "WhatsApp", url: "https://wa.me/22967750083", icon: MessageSquare, type: "external" },
+    { name: "CV", url: "/cv", icon: FileUser, type: "internal" },
   ]
 
   return (
@@ -34,16 +36,27 @@ export function Footer() {
           <div className="flex flex-col items-center md:items-end gap-4">
             <div className="flex gap-4">
               {socialLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-full border border-border hover:border-primary hover:text-primary transition-all"
-                  aria-label={link.name}
-                >
-                  <link.icon className="h-5 w-5" />
-                </a>
+                link.type === "external" ? (
+                  <a
+                    key={link.name}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-full border border-border hover:border-primary hover:text-primary transition-all"
+                    aria-label={link.name}
+                  >
+                    <link.icon className="h-5 w-5" />
+                  </a>
+                ) : (
+                  <Link
+                    key={link.name}
+                    href={link.url}
+                    className="p-2 rounded-full border border-border hover:border-primary hover:text-primary transition-all"
+                    aria-label={link.name}
+                  >
+                    <link.icon className="h-5 w-5" />
+                  </Link>
+                )
               ))}
             </div>
             
