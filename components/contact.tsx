@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { Linkedin, Mail, MessageSquare, Send, MapPin, Phone } from "lucide-react"
+import { Github, Linkedin, Mail, MessageSquare, Send, MapPin, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -11,15 +11,21 @@ import { useTranslation } from "@/hooks/use-translation"
 
 const socialLinks = [
   {
+    name: "GitHub",
+    icon: Github,
+    url: "https://github.com/Aberuabe",
+    color: "hover:text-foreground hover:bg-muted/50",
+  },
+  {
     name: "LinkedIn",
     icon: Linkedin,
-    url: "https://linkedin.com",
+    url: "https://www.linkedin.com/in/abel-dotonou-395430a3",
     color: "hover:text-[#0A66C2] hover:bg-[#0A66C2]/5",
   },
   {
     name: "WhatsApp",
     icon: MessageSquare,
-    url: "https://wa.me/22967750083",
+    url: "https://wa.me/2290167750083",
     color: "hover:text-[#25D366] hover:bg-[#25D366]/5",
   },
 ]

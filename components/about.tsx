@@ -31,10 +31,13 @@ const technologies = [
   { name: "React" },
   { name: "Next.js" },
   { name: "TypeScript" },
-  { name: "Node.js" },
+  { name: "Python" },
   { name: "Django" },
-  { name: "Tailwind CSS" },
+  { name: "Node.js" },
   { name: "PostgreSQL" },
+  { name: "Playwright" },
+  { name: "FedaPay API" },
+  { name: "Tailwind CSS" },
   { name: "Docker" },
   { name: "Git" },
 ]
@@ -88,11 +91,10 @@ export function About() {
                 <skill.icon className="h-10 w-10 mb-4 group-hover:scale-110 transition-transform" />
                 <h3 className="text-xl font-bold mb-2 text-foreground">{skill.title}</h3>
                 <p className="text-sm opacity-80 leading-relaxed text-muted-foreground">
-                  {/* Les descriptions de compétences pourraient aussi être traduites si nécessaire */}
-                  {index === 0 && "Interfaces réactives et performantes."}
-                  {index === 1 && "Systèmes robustes et évolutifs."}
-                  {index === 2 && "Conception centrée utilisateur."}
-                  {index === 3 && "Déploiement et gestion cloud."}
+                  {index === 0 && t.about.card_frontend}
+                  {index === 1 && t.about.card_backend}
+                  {index === 2 && t.about.card_design}
+                  {index === 3 && t.about.card_devops}
                 </p>
               </motion.div>
             ))}

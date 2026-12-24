@@ -169,7 +169,7 @@ export default function ProjectClientPage({ id }: { id: string }) {
                       {t.caseStudy.similar_project}
                     </p>
                     <Button className="w-full rounded-2xl gap-2" variant="secondary" asChild>
-                      <a href="https://wa.me/22967750083">
+                      <a href="https://wa.me/2290167750083" target="_blank" rel="noopener noreferrer">
                         <MessageCircle className="h-4 w-4" />
                         {t.caseStudy.start_discussion}
                       </a>

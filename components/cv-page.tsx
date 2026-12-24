@@ -1,79 +1,18 @@
 "use client"
 
-import { Mail, Phone, MapPin, Globe, Linkedin, Github, Download, Printer, ArrowLeft, Lock, ChevronRight } from "lucide-react"
+import { Mail, Phone, MapPin, Linkedin, Github, Printer, ArrowLeft } from "lucide-react"
 import Link from "next/link"
-import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
-import { projects, translations, type Locale, GITHUB_ACCESS_CODE } from "@/lib/data"
+import { projects, translations, type Locale } from "@/lib/data"
 import { useTranslation } from "@/hooks/use-translation"
 
 export default function CVPage() {
   const { locale } = useTranslation()
   const t = translations[locale as Locale]
-  const [isAuthorized, setIsAuthorized] = useState(false)
-  const [accessCode, setAccessCode] = useState("")
-  const [error, setError] = useState(false)
-
-  useEffect(() => {
-    const auth = sessionStorage.getItem("cv_authorized")
-    if (auth === "true") {
-      setIsAuthorized(true)
-    }
-  }, [])
-
-  const handleAuthorize = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (accessCode === GITHUB_ACCESS_CODE) {
-      setIsAuthorized(true)
-      sessionStorage.setItem("cv_authorized", "true")
-      setError(false)
-    } else {
-      setError(true)
-    }
-  }
 
   const handlePrint = () => {
     window.print()
-  }
-
-  if (!isAuthorized) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background p-4">
-        <div className="max-w-md w-full space-y-8 text-center">
-          <div className="space-y-2">
-            <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-              <Lock className="h-6 w-6 text-primary" />
-            </div>
-            <h1 className="text-2xl font-bold tracking-tight">Accès restreint</h1>
-            <p className="text-muted-foreground">
-              Veuillez entrer le code d'accès pour consulter le CV digital.
-            </p>
-          </div>
-          
-          <form onSubmit={handleAuthorize} className="space-y-4">
-            <div className="space-y-1">
-              <Input
-                type="password"
-                placeholder="Code d'accès"
-                value={accessCode}
-                onChange={(e) => setAccessCode(e.target.value)}
-                className={error ? "border-destructive focus-visible:ring-destructive" : ""}
-              />
-              {error && <p className="text-xs text-destructive font-medium">Code incorrect. Accès refusé.</p>}
-            </div>
-            <Button type="submit" className="w-full group">
-              Valider
-              <ChevronRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button asChild variant="ghost" className="w-full">
-              <Link href="/">Retour à l'accueil</Link>
-            </Button>
-          </form>
-        </div>
-      </div>
-    )
   }
 
   return (
@@ -99,7 +38,7 @@ export default function CVPage() {
           <div>
             <h1 className="text-4xl font-bold tracking-tight text-foreground print:text-black">Abel Dotonou</h1>
             <p className="text-xl text-primary font-medium mt-1 uppercase tracking-wider print:text-black">
-              Développeur Full-stack & Entrepreneur
+              {t.cv.role_subtitle}
             </p>
             <div className="flex flex-wrap gap-4 mt-4 text-muted-foreground print:text-gray-600">
               <div className="flex items-center gap-1.5">
@@ -120,10 +59,10 @@ export default function CVPage() {
             </div>
           </div>
           <div className="flex gap-3 print:hidden">
-            <a href="https://linkedin.com" target="_blank" className="p-2 rounded-lg bg-muted hover:bg-primary/10 hover:text-primary transition-colors">
+            <a href="https://www.linkedin.com/in/abel-dotonou-395430a3" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2 rounded-lg bg-muted hover:bg-primary/10 hover:text-primary transition-colors">
               <Linkedin className="h-5 w-5" />
             </a>
-            <a href="https://github.com/Aberuabe" target="_blank" className="p-2 rounded-lg bg-muted hover:bg-primary/10 hover:text-primary transition-colors">
+            <a href="https://github.com/Aberuabe" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-2 rounded-lg bg-muted hover:bg-primary/10 hover:text-primary transition-colors">
               <Github className="h-5 w-5" />
             </a>
           </div>
@@ -217,7 +156,7 @@ export default function CVPage() {
                 <div>
                   <h4 className="text-xs font-bold uppercase text-muted-foreground mb-2">{t.cv.skills_tools}</h4>
                   <div className="flex flex-wrap gap-1.5">
-                    {["Git", "Docker", "Drizzle ORM", "Vercel"].map(s => (
+                    {["Git", "Docker", "Drizzle ORM", "Playwright", "FedaPay API", "Vercel"].map(s => (
                       <Badge key={s} variant="outline" className="text-[11px] border-primary/20 print:text-black">{s}</Badge>
                     ))}
                   </div>
@@ -244,13 +183,30 @@ export default function CVPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-lg font-bold uppercase tracking-widest text-primary border-l-4 border-primary pl-3">Expérience</h2>
+              <h2 className="text-lg font-bold uppercase tracking-widest text-primary border-l-4 border-primary pl-3">{t.cv.experience_title}</h2>
               <div className="space-y-4">
+                <div>
+                  <h4 className="font-bold text-sm print:text-black">{t.cv.experience_qa_title}</h4>
+                  <p className="text-xs text-muted-foreground print:text-black">{t.cv.experience_qa_desc}</p>
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm print:text-black">{t.cv.experience_domoya_title}</h4>
+                  <p className="text-xs text-muted-foreground print:text-black">{t.cv.experience_domoya_desc}</p>
+                </div>
                 <div>
                   <h4 className="font-bold text-sm print:text-black">{t.cv.experience_comm_title}</h4>
                   <p className="text-xs text-muted-foreground print:text-black">{t.cv.experience_comm_desc}</p>
                 </div>
               </div>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-lg font-bold uppercase tracking-widest text-primary border-l-4 border-primary pl-3">{t.cv.certifications_title}</h2>
+              <ul className="space-y-1.5 text-xs text-muted-foreground print:text-black">
+                {t.cv.certifications_list.map((cert, idx) => (
+                  <li key={idx}>• {cert}</li>
+                ))}
+              </ul>
             </section>
 
             <section className="space-y-4">
