@@ -90,8 +90,8 @@ export function Contact() {
                   <Phone className="h-6 w-6" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Téléphone / WhatsApp</p>
-                  <a href="https://wa.me/2290167750083" className="text-lg font-semibold hover:text-blue-500 transition-colors">
+                  <p className="text-sm font-medium text-muted-foreground">{t.contact.phone_label}</p>
+                  <a href="https://wa.me/2290167750083" target="_blank" rel="noopener noreferrer" className="text-lg font-semibold hover:text-blue-500 transition-colors">
                     +229 01 67 75 00 83
                   </a>
                 </div>
@@ -160,7 +160,7 @@ export function Contact() {
                       <Input
                         id="email"
                         type="email"
-                        placeholder="votre@email.com"
+                        placeholder={t.contact.form_placeholder_email}
                         className="bg-background/50"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}

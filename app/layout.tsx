@@ -7,9 +7,15 @@ import { LanguageProvider } from '@/context/language-context'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Abel Dotonou | Portfolio',
-  description: 'Développeur web et entrepreneur digital passionné par la création d\'expériences numériques modernes.',
-  generator: 'v0.app',
+  title: 'Abel Jesugo Dotonou | Full-Stack Developer & QA Tester',
+  description: 'Développeur Full-Stack (Next.js, TypeScript, Python/Django), Testeur QA certifié et spécialiste intégration Mobile Money basé au Bénin.',
+  openGraph: {
+    title: 'Abel Jesugo Dotonou | Full-Stack Developer & QA Tester',
+    description: 'FinTech Web Apps, Mobile Money REST APIs & Production QA Engineering.',
+    url: 'https://portofolio-mxxn.vercel.app',
+    siteName: 'Abel Dotonou Portfolio',
+    type: 'website',
+  },
 }
 
 export default function RootLayout({

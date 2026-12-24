@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { ArrowDown, Code, FileUser, Sparkles } from "lucide-react"
+import { ArrowDown, Code, FileUser } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { useTranslation } from "@/hooks/use-translation"
@@ -43,7 +43,7 @@ export function Hero() {
                 transition={{ delay: 0.2 }}
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs md:text-sm font-medium"
               >
-                <Sparkles className="h-3 w-3 md:h-4 md:w-4" />
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
                 <span>{t.hero.badge}</span>
               </motion.div>
 
@@ -51,20 +51,20 @@ export function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-balance leading-[1.1]"
+                className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-balance leading-[1.12]"
               >
-                {t.hero.title.includes("solutions digitales") ? (
-                  t.hero.title.split("solutions digitales").map((part, i, arr) => (
+                {t.hero.title.includes("Mobile Money & QA") ? (
+                  t.hero.title.split("Mobile Money & QA").map((part, i, arr) => (
                     <span key={i}>
                       {part}
-                      {i < arr.length - 1 && <span className="text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-500">solutions digitales</span>}
+                      {i < arr.length - 1 && <span className="text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-500">Mobile Money &amp; QA</span>}
                     </span>
                   ))
-                ) : t.hero.title.includes("digital solutions") ? (
-                  t.hero.title.split("digital solutions").map((part, i, arr) => (
+                ) : t.hero.title.includes("Payment Flows & QA") ? (
+                  t.hero.title.split("Payment Flows & QA").map((part, i, arr) => (
                     <span key={i}>
                       {part}
-                      {i < arr.length - 1 && <span className="text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-500">digital solutions</span>}
+                      {i < arr.length - 1 && <span className="text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-500">Payment Flows &amp; QA</span>}
                     </span>
                   ))
                 ) : t.hero.title}
@@ -167,17 +167,17 @@ export function Hero() {
                     <Code className="h-12 w-12" />
                   </div>
                   <div>
-                    <p className="text-sm font-mono text-primary font-bold tracking-widest uppercase">Full-Stack</p>
-                    <p className="text-xs text-muted-foreground mt-1">Innovation & Qualité</p>
+                    <p className="text-sm font-mono text-primary font-bold tracking-widest uppercase">{t.hero.card_title}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{t.hero.card_subtitle}</p>
                   </div>
                 </div>
                 
-                {/* Floating Tags */}
-                <div className="absolute top-4 left-4 p-2 rounded-lg bg-background/50 backdrop-blur-md border border-white/10 text-[10px] font-mono animate-bounce">
-                  React
+                {/* Clean corner stack tags */}
+                <div className="absolute top-4 left-4 px-2.5 py-1 rounded-lg bg-background/70 backdrop-blur-md border border-border text-[10px] font-mono">
+                  Next.js · Django
                 </div>
-                <div className="absolute bottom-12 right-4 p-2 rounded-lg bg-background/50 backdrop-blur-md border border-white/10 text-[10px] font-mono animate-bounce [animation-delay:1s]">
-                  Django
+                <div className="absolute bottom-4 right-4 px-2.5 py-1 rounded-lg bg-background/70 backdrop-blur-md border border-border text-[10px] font-mono">
+                  Playwright · FedaPay
                 </div>
               </motion.div>
             </div>

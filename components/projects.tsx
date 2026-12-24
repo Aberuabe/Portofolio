@@ -7,18 +7,9 @@ import { ExternalLink, Github, ArrowRight, Lock } from "lucide-react"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { projects, GITHUB_ACCESS_CODE } from "@/lib/data"
+import { projects } from "@/lib/data"
 import { useTranslation } from "@/hooks/use-translation"
 import NextLink from "next/link"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { toast } from "sonner"
 
 const categories = ["all", "fintech", "ecommerce", "webapp"] as const
 
@@ -26,11 +17,6 @@ export function Projects() {
   const [filter, setFilter] = useState<typeof categories[number]>("all")
   const { t, locale } = useTranslation()
   const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({})
-  
-  // State pour la protection du code
-  const [isAuthDialogOpen, setIsAuthDialogOpen] = useState(false)
-  const [accessCode, setAccessCode] = useState("")
-  const [pendingGithubUrl, setPendingGithubUrl] = useState("")
 
   const filteredProjects = projects.filter(
     (p) => filter === "all" || p.category === filter
@@ -38,23 +24,6 @@ export function Projects() {
 
   const handleImageLoad = (id: string) => {
     setLoadedImages(prev => ({ ...prev, [id]: true }))
-  }
-
-  const handleGithubClick = (url: string) => {
-    setPendingGithubUrl(url)
-    setIsAuthDialogOpen(true)
-  }
-
-  const handleVerifyCode = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (accessCode === GITHUB_ACCESS_CODE) {
-      window.open(pendingGithubUrl, "_blank", "noopener,noreferrer")
-      setIsAuthDialogOpen(false)
-      setAccessCode("")
-      toast.success("Accès autorisé")
-    } else {
-      toast.error(t.projects.wrong_code)
-    }
   }
 
   return (
@@ -88,7 +57,7 @@ export function Projects() {
 
         <motion.div 
           layout
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+          className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
@@ -149,16 +118,31 @@ export function Projects() {
                       </NextLink>
                     </Button>
                     <div className="flex gap-2 w-full">
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
-                        className="flex-1 rounded-lg h-9 gap-2"
-                        onClick={() => handleGithubClick(project.github)}
-                      >
-                        <Github className="h-4 w-4" />
-                        Code
-                        <Lock className="h-3 w-3 opacity-50" />
-                      </Button>
+                      {project.isPrivateRepo ? (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="flex-1 rounded-lg h-9 gap-2 text-muted-foreground"
+                          asChild
+                        >
+                          <a href="#contact">
+                            <Lock className="h-3.5 w-3.5" />
+                            {t.projects.private_code}
+                          </a>
+                        </Button>
+                      ) : (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="flex-1 rounded-lg h-9 gap-2"
+                          asChild
+                        >
+                          <a href={project.github} target="_blank" rel="noopener noreferrer">
+                            <Github className="h-4 w-4" />
+                            {t.projects.public_code}
+                          </a>
+                        </Button>
+                      )}
                       {project.demo && (
                         <Button variant="ghost" size="sm" className="flex-1 rounded-lg h-9" asChild>
                           <a href={project.demo} target="_blank" rel="noopener noreferrer">
@@ -175,38 +159,6 @@ export function Projects() {
           </AnimatePresence>
         </motion.div>
       </div>
-
-      {/* Access Code Dialog */}
-      <Dialog open={isAuthDialogOpen} onOpenChange={setIsAuthDialogOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Lock className="h-5 w-5 text-primary" />
-              {t.projects.code_protected}
-            </DialogTitle>
-            <DialogDescription>
-              {t.projects.enter_code}
-            </DialogDescription>
-          </DialogHeader>
-          <form onSubmit={handleVerifyCode} className="space-y-4 pt-4">
-            <Input
-              type="password"
-              placeholder="••••••••"
-              value={accessCode}
-              onChange={(e) => setAccessCode(e.target.value)}
-              autoFocus
-            />
-            <div className="flex justify-end gap-3">
-              <Button type="button" variant="ghost" onClick={() => setIsAuthDialogOpen(false)}>
-                Annuler
-              </Button>
-              <Button type="submit">
-                Valider
-              </Button>
-            </div>
-          </form>
-        </DialogContent>
-      </Dialog>
     </section>
   )
 }

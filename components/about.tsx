@@ -1,45 +1,49 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Code2, Database, Palette, Rocket, CheckCircle2 } from "lucide-react"
+import { Code2, Database, ShieldCheck, Calculator, CheckCircle2 } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
 
 const skills = [
   {
     icon: Code2,
-    title: "Frontend Development",
+    title: "Frontend & UI",
     color: "bg-blue-500/10 text-blue-500 border-blue-500/20",
   },
   {
     icon: Database,
-    title: "Backend & Architecture",
+    title: "Backend & FinTech APIs",
     color: "bg-emerald-500/10 text-emerald-500 border-emerald-500/20",
   },
   {
-    icon: Palette,
-    title: "Design UI/UX",
+    icon: ShieldCheck,
+    title: "QA & Technical Support",
     color: "bg-purple-500/10 text-purple-500 border-purple-500/20",
   },
   {
-    icon: Rocket,
-    title: "DevOps & Cloud",
+    icon: Calculator,
+    title: "Accounting, IoT & Ops",
     color: "bg-orange-500/10 text-orange-500 border-orange-500/20",
   },
 ]
 
 const technologies = [
   { name: "React" },
-  { name: "Next.js" },
+  { name: "Next.js 15" },
   { name: "TypeScript" },
   { name: "Python" },
   { name: "Django" },
   { name: "Node.js" },
+  { name: "Express" },
   { name: "PostgreSQL" },
+  { name: "Drizzle ORM" },
   { name: "Playwright" },
-  { name: "FedaPay API" },
+  { name: "Postman / DevTools" },
+  { name: "FedaPay / Mobile Money" },
+  { name: "ESP32 / IoT" },
   { name: "Tailwind CSS" },
   { name: "Docker" },
-  { name: "Git" },
+  { name: "Git & Linux" },
 ]
 
 export function About() {

@@ -1,32 +1,19 @@
 "use client"
 
-import { useParams, useRouter } from "next/navigation"
-import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { motion } from "framer-motion"
 import { ArrowLeft, Github, ExternalLink, CheckCircle2, Lock, MessageCircle } from "lucide-react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { projects, GITHUB_ACCESS_CODE } from "@/lib/data"
+import { projects } from "@/lib/data"
 import { useTranslation } from "@/hooks/use-translation"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { AnimatedBackground } from "@/components/animated-background"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { toast } from "sonner"
 
 export default function ProjectClientPage({ id }: { id: string }) {
   const router = useRouter()
   const { t, locale } = useTranslation()
-  
-  const [isAuthDialogOpen, setIsAuthDialogOpen] = useState(false)
-  const [accessCode, setAccessCode] = useState("")
 
   const project = projects.find((p) => p.id === id)
 
@@ -42,18 +29,6 @@ export default function ProjectClientPage({ id }: { id: string }) {
   }
 
   const content = project.caseStudy[locale]
-
-  const handleVerifyCode = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (accessCode === GITHUB_ACCESS_CODE) {
-      window.open(project.github, "_blank", "noopener,noreferrer")
-      setIsAuthDialogOpen(false)
-      setAccessCode("")
-      toast.success("Accès autorisé")
-    } else {
-      toast.error(t.projects.wrong_code)
-    }
-  }
 
   return (
     <div className="min-h-screen">
@@ -94,15 +69,30 @@ export default function ProjectClientPage({ id }: { id: string }) {
               </div>
               
               <div className="flex gap-3">
-                <Button 
-                  size="lg" 
-                  className="rounded-full px-8 shadow-xl shadow-primary/20 gap-2"
-                  onClick={() => setIsAuthDialogOpen(true)}
-                >
-                  <Github className="h-5 w-5" />
-                  {locale === "fr" ? "Code Source" : "Source Code"}
-                  <Lock className="h-4 w-4 opacity-50" />
-                </Button>
+                {project.isPrivateRepo ? (
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="rounded-full px-8 gap-2"
+                    asChild
+                  >
+                    <a href="/#contact">
+                      <Lock className="h-4 w-4" />
+                      {t.projects.private_code}
+                    </a>
+                  </Button>
+                ) : (
+                  <Button
+                    size="lg"
+                    className="rounded-full px-8 shadow-xl shadow-primary/20 gap-2"
+                    asChild
+                  >
+                    <a href={project.github} target="_blank" rel="noopener noreferrer">
+                      <Github className="h-5 w-5" />
+                      {t.projects.public_code}
+                    </a>
+                  </Button>
+                )}
                 {project.demo && (
                   <Button size="lg" variant="outline" className="rounded-full px-8 border-2" asChild>
                     <a href={project.demo} target="_blank" rel="noopener noreferrer">
@@ -183,41 +173,6 @@ export default function ProjectClientPage({ id }: { id: string }) {
       </main>
 
       <Footer />
-
-      <Dialog open={isAuthDialogOpen} onOpenChange={setIsAuthDialogOpen}>
-        <DialogContent className="sm:max-w-md rounded-3xl border-border shadow-2xl">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-2xl">
-              <Lock className="h-6 w-6 text-primary" />
-              {t.projects.code_protected}
-            </DialogTitle>
-            <DialogDescription className="text-base pt-2">
-              {t.projects.enter_code}
-              <span className="block mt-2 font-semibold text-primary">
-                {t.projects.contact_for_code}
-              </span>
-            </DialogDescription>
-          </DialogHeader>
-          <form onSubmit={handleVerifyCode} className="space-y-6 pt-4">
-            <Input
-              type="password"
-              placeholder="••••••••"
-              className="h-12 text-lg rounded-xl bg-background/50"
-              value={accessCode}
-              onChange={(e) => setAccessCode(e.target.value)}
-              autoFocus
-            />
-            <div className="flex flex-col sm:flex-row justify-end gap-3">
-              <Button type="button" variant="ghost" className="rounded-xl" onClick={() => setIsAuthDialogOpen(false)}>
-                {locale === "fr" ? "Annuler" : "Cancel"}
-              </Button>
-              <Button type="submit" className="rounded-xl px-8 h-12 text-base font-bold shadow-lg shadow-primary/20">
-                {locale === "fr" ? "Valider et Accéder" : "Validate & Access"}
-              </Button>
-            </div>
-          </form>
-        </DialogContent>
-      </Dialog>
     </div>
   )
 }
